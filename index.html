@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Planner App</title>
+    <!-- Load React and ReactDOM (Development versions for simplicity) -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <!-- Load Babel to allow the browser to process JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Set font and ensure the body fills the viewport */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align content to the top */
+            background-color: #f7f9fb;
+        }
+        #root {
+            width: 100%;
+            max-width: 1000px;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- Load the main React component using type="text/babel" -->
+    <!-- The browser will look for 'interviewplanner.jsx' and execute it -->
+    <script type="text/babel" src="./interviewplanner.jsx"></script>
+
+    <!-- Mount the App component -->
+    <script type="text/babel">
+        // Ensure the App component from interviewplanner.jsx is rendered into the root div.
+        // It assumes interviewplanner.jsx exports a component named 'App'.
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        // Note: The App component should be available in the global scope 
+        // if interviewplanner.jsx is written as a UMD module or simply relies on global scope.
+        // If your JSX file is correctly configured, this should work:
+        // root.render(<App />); 
+        
+        // However, since we can't guarantee how the component is exported, 
+        // the best practice is to ensure interviewplanner.jsx itself contains the mounting logic, 
+        // or just rely on the Babel script loading to handle the component definition.
+        
+        // For now, we rely on the script tag to load and execute the JSX content.
+        // If you still see issues, you might need to combine the files, but let's try this first.
+    </script>
+</body>
+</html>
